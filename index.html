@@ -1595,6 +1595,53 @@
             .nav-links::-webkit-scrollbar { display: none; }
             .nav-links a { font-size: 12px; }
         }
+
+        /* Selected projects */
+        #projects { background: var(--white); padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px); }
+        #projects .h-main { font-size: clamp(38px, 5vw, 72px); line-height: 1.14; letter-spacing: -.065em; }
+        #projects .h-sub { font-size: clamp(15px, 1.4vw, 19px); line-height: 1.6; letter-spacing: -.025em; color: var(--gray2); margin: 12px 0 32px !important; }
+        #projects::before { opacity: .035; pointer-events: none; }
+        #proj-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        #proj-list .proj-item { border: 1px solid var(--gray4); border-radius: 0; overflow: hidden; background: white; min-width: 0; transition: border-color .2s, background .2s; }
+        #proj-list .proj-item:hover { border-color: var(--black); background: var(--gray5); }
+        #proj-list .proj-header { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; padding: 0; border: 0; background: transparent; color: var(--black); font: inherit; text-align: left; cursor: pointer; height: 100%; }
+        #proj-list .proj-header:focus-visible { outline-offset: -3px; }
+        .project-cover { position: relative; height: clamp(145px, 17vw, 245px); width: 100%; background: var(--gray5); overflow: hidden; }
+        .project-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .cover-index { position: absolute; top: 12px; left: 12px; background: #ffffffed; color: var(--gray1); border-radius: 0; padding: 5px 10px; font: 11px var(--mono); }
+        .report-cover { background: linear-gradient(135deg, #222, #555); color: white; }
+        .report-art { position: absolute; inset: 20% 10% 12% 35%; display: flex; flex-direction: column; justify-content: end; gap: 8px; }
+        .report-art span { font: 10px var(--mono); letter-spacing: .16em; color: #d4d4d4; }
+        .report-art strong { font-size: clamp(22px, 3vw, 42px); line-height: 1; letter-spacing: -.06em; }
+        .report-bars { height: 42%; display: flex; align-items: center; gap: 4px; }
+        .report-bars i { flex: 1; height: 25%; background: #bdbdbd; border-radius: 0; }
+        .report-bars i:nth-child(3n) { height: 75%; } .report-bars i:nth-child(4n) { height: 50%; } .report-bars i:nth-child(7) { height: 100%; }
+        .project-card-content { padding: clamp(18px, 2.2vw, 28px); display: flex; flex-direction: column; align-items: flex-start; flex: 1; width: 100%; }
+        .project-card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--gray2); font: 11px var(--mono); letter-spacing: .1em; margin-bottom: 10px; }
+        .card-arrow { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--gray4); border-radius: 0; color: var(--gray1); font: 17px var(--sans); }
+        #proj-list .proj-title { font-size: clamp(20px, 2vw, 29px); font-weight: 700; line-height: 1.35; letter-spacing: -.045em; margin: 0 0 6px; color: var(--black); }
+        #proj-list .proj-subtitle { color: var(--gray2); font-size: 14px; line-height: 1.55; margin-bottom: 18px; }
+        #proj-list .tags { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+        #proj-list .tag { border: 0; border-radius: 0; background: var(--gray5); color: var(--gray1); padding: 5px 10px; font: 12px var(--sans); letter-spacing: 0; text-transform: none; }
+        @media (max-width: 700px) { #proj-list { grid-template-columns: 1fr; gap: 14px; } .project-cover { height: 185px; } }
+
+        /* Project themes */
+        .theme-0 { --accent: #315f95; --tint: #e7eef7; }
+        .theme-1 { --accent: #86612c; --tint: #f3ecdf; }
+        .theme-2 { --accent: #276c60; --tint: #e3f0eb; }
+        .theme-3 { --accent: #654b86; --tint: #eee8f5; }
+        #proj-list .project-cover { background: var(--tint); border-bottom: 1px solid var(--gray4); }
+        #proj-list .project-cover img { object-position: center; padding: 14px; }
+        #proj-list .report-cover { background: linear-gradient(135deg, #203b5d, #416c9c); }
+        #proj-list .report-art { inset: 16% 16% 10%; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+        #proj-list .report-art span { color: #d7e6fa; }
+        #proj-list .report-bars { width: 65%; justify-content: center; }
+        #proj-list .report-bars i { background: #b8d2f1; }
+        #proj-list .cover-index { z-index: 1; }
+        #proj-list .project-card-top, #proj-list .card-arrow { color: var(--accent); }
+        #proj-list .card-arrow { border-color: var(--accent); }
+        #proj-list .tag { background: var(--tint); color: var(--accent); }
+        #proj-list .proj-header:hover .card-arrow { background: var(--accent); color: white; }
     </style>
 
 </head>
@@ -1631,7 +1678,7 @@
         </div>
         <div class="hero-label">Student Developer — Busan, KR</div>
         <div class="hero-name"><span>이선호</span></div>
-        <div class="hero-sub"><span>인생 재밌게 삽니다</span></div>
+        <div class="hero-sub"><span><b>인생 재밌게 삽니다</b></span></div>
         <div class="stats-row">
             <div>
                 <div class="stat-n" id="cnt-proj">0+</div>
@@ -2029,18 +2076,20 @@
             const el = document.createElement('div');
             el.className = 'proj-item reveal' + (i ? ' reveal-delay-' + Math.min(i, 3) : '');
 
+            const cover = p.img || p.images?.[0];
             el.innerHTML = `
-    <button type="button" class="proj-header" onclick="openProjectModal(${i})">
-      <div class="proj-idx">${p.idx}</div>
-      <div class="proj-info">
-        <div class="proj-title">${p.title}</div>
-        <div class="proj-subtitle">${p.subtitle}</div>
-        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      </div>
-      <div class="proj-toggle">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 6h4M6 4v4" stroke="#a8a8a8" stroke-width="1.5"/></svg>
-      </div>
-    </button>`;
+                <button type="button" class="proj-header theme-${i}" onclick="openProjectModal(${i})">
+                    <div class="project-cover ${cover ? '' : 'report-cover'}">
+                        ${cover ? `<img src="${cover}" alt="" loading="lazy">` : `<div class="report-art" aria-hidden="true"><span>SEISMIC / DATA</span><div class="report-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>지진 분석</strong></div>`}
+                        <span class="cover-index">${p.idx} / 04</span>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="project-card-top"><span>PROJECT ${p.idx}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+                        <div class="proj-title">${p.title}</div>
+                        <div class="proj-subtitle">${p.subtitle}</div>
+                        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                    </div>
+                </button>`;
             pl.appendChild(el);
         });
 
@@ -2270,7 +2319,7 @@
         const types = ['상장', '자격증', '수료', '이수증'];
         const aSummary = document.getElementById('award-summary');
         types.forEach(t => {
-            const cnt = AWARDS.filter(a => !a.elementary && (a.type === t || (t === '자격증' && a.type.startsWith('자격증('))))
+            const cnt = AWARDS.filter(a => (!a.elementary || t === '이수증') && (a.type === t || (t === '자격증' && a.type.startsWith('자격증('))))
                 .reduce((sum, a) => sum + (a.count || 1), 0);
             aSummary.innerHTML += `<div><div class="award-sum-n">${cnt}</div><div class="award-sum-l">${t}</div></div>`;
         });
