@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>이선호 | 포트폴리오</title>
     <meta name="description" content="과학과 정보를 좋아하는 이선호의 지진 분석, 자동화 장치, 데이터 연구와 창작 활동 포트폴리오입니다.">
     <link rel="canonical" href="https://leeprefer10272.github.io/Portfolio/">
@@ -1581,8 +1582,23 @@
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
             .intro { display: none; }
         }
+
+        html { scroll-padding-top: 72px; }
+        .nav-logo { text-decoration: none; flex-shrink: 0; }
+        .nav-links a { text-decoration: none; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a[aria-current="location"] { color: #111; text-decoration: underline; text-underline-offset: 5px; }
+        :focus-visible { outline: 2px solid #4269d0; outline-offset: 4px; }
+        .tl-item { overflow-wrap: anywhere; }
+        @media (max-width: 700px) {
+            nav { padding: 0 16px; gap: 16px; }
+            .nav-links { min-width: 0; overflow-x: auto; gap: 15px; scrollbar-width: none; }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a { font-size: 12px; }
+        }
     </style>
 
+</head>
+<body>
     <div class="intro" id="intro" aria-label="이선호의 포트폴리오에 오신 것을 환영합니다">
         <div class="intro-ring intro-ring-a"></div>
         <div class="intro-ring intro-ring-b"></div>
@@ -1591,12 +1607,14 @@
         <div class="intro-meta"><span>이선호 / 2026</span><span>포트폴리오 준비 중</span></div>
     </div>
     <div class="progress"><span id="progressBar"></span></div>
-    <nav>
-        <div class="nav-logo" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">LSH</div>
+    <nav aria-label="주요 메뉴">
+        <a class="nav-logo" href="#hero">LSH</a>
         <div class="nav-links">
-            <a onclick="goTo('projects')">작업</a>
-            <a onclick="goTo('timeline-sec')">활동 기록</a>
-            <a onclick="goTo('awards-sec')">수상·자격</a>
+            <a href="#showcase">대표작</a>
+            <a href="#projects">작업</a>
+            <a href="#timeline-sec">활동 기록</a>
+            <a href="#awards-sec">수상·자격</a>
+            <a href="#contact">연락처</a>
         </div>
     </nav>
 
@@ -1617,10 +1635,10 @@
         <div class="stats-row">
             <div>
                 <div class="stat-n" id="cnt-proj">0+</div>
-                <div class="stat-l">웹 프로젝트</div>
+                <div class="stat-l">기록된 프로젝트</div>
             </div>
             <div>
-                <div class="stat-n">11</div>
+                <div class="stat-n" id="cnt-awards">0</div>
                 <div class="stat-l">수상·자격</div>
             </div>
             <div>
@@ -1739,8 +1757,8 @@
 
     <!-- PROJECT MODAL -->
     <div id="projectModal">
-        <div class="project-modal-content">
-            <button class="project-modal-close" onclick="closeProjectModal()">✕</button>
+        <div class="project-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-proj-title">
+            <button class="project-modal-close" aria-label="프로젝트 닫기" onclick="closeProjectModal()">✕</button>
             <div class="project-modal-header">
                 <div id="modal-proj-img-container">
                     <img id="modal-proj-img" class="project-modal-img" src="" alt="Project">
@@ -1756,7 +1774,7 @@
                 <p class="project-modal-desc" id="modal-proj-desc"></p>
                 <div id="modal-proj-role"></div>
                 <div id="modal-proj-reflection"></div>
-                <a id="modal-proj-link" class="proj-link" href="" target="_blank">
+                <a id="modal-proj-link" class="proj-link" href="" target="_blank" rel="noopener">
                     작품 보기
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                         <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.4" />
@@ -1795,8 +1813,8 @@
 
     <!-- AWARD MODAL -->
     <div id="awardModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeAwardModal()">✕</button>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="증빙 이미지">
+            <button class="modal-close" aria-label="증빙 이미지 닫기" onclick="closeAwardModal()">✕</button>
             <img id="modalImage" src="" alt="Award Image">
         </div>
     </div>
@@ -1983,7 +2001,8 @@
 
         const TOTAL = TIMELINE.reduce((a, g) => a + g.items.length, 0);
         document.getElementById('tl-total').textContent = TOTAL;
-        document.getElementById('cnt-proj').textContent = TOTAL + '+';
+        document.getElementById('cnt-proj').textContent = TOTAL;
+        document.getElementById('cnt-awards').textContent = AWARDS.length;
         const streakStart = new Date(2024, 11, 1);
         const today = new Date();
         const streakYears = Math.max(0, today.getFullYear() - streakStart.getFullYear());
@@ -2011,7 +2030,7 @@
             el.className = 'proj-item reveal' + (i ? ' reveal-delay-' + Math.min(i, 3) : '');
 
             el.innerHTML = `
-    <div class="proj-header" onclick="openProjectModal(${i})">
+    <button type="button" class="proj-header" onclick="openProjectModal(${i})">
       <div class="proj-idx">${p.idx}</div>
       <div class="proj-info">
         <div class="proj-title">${p.title}</div>
@@ -2021,7 +2040,7 @@
       <div class="proj-toggle">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 6h4M6 4v4" stroke="#a8a8a8" stroke-width="1.5"/></svg>
       </div>
-    </div>`;
+    </button>`;
             pl.appendChild(el);
         });
 
@@ -2114,18 +2133,6 @@
                 carousels[key].currentIndex = 0; // 상태 초기화
             });
         }
-
-        // 페이지 로드시 맨 위로 스크롤
-        window.addEventListener('load', () => {
-            window.scrollTo(0, 0);
-            setTimeout(() => window.scrollTo(0, 0), 100);
-        });
-        if (document.readyState !== 'loading') {
-            window.scrollTo(0, 0);
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            window.scrollTo(0, 0);
-        });
 
         document.getElementById('projectModal').addEventListener('click', (e) => {
             if (e.target.id === 'projectModal') closeProjectModal();
@@ -2263,7 +2270,7 @@
         const types = ['상장', '자격증', '수료', '이수증'];
         const aSummary = document.getElementById('award-summary');
         types.forEach(t => {
-            const cnt = AWARDS.filter(a => !a.elementary && (a.type === t || (t === '자격증' && a.type === '자격증(5개)')))
+            const cnt = AWARDS.filter(a => !a.elementary && (a.type === t || (t === '자격증' && a.type.startsWith('자격증('))))
                 .reduce((sum, a) => sum + (a.count || 1), 0);
             aSummary.innerHTML += `<div><div class="award-sum-n">${cnt}</div><div class="award-sum-l">${t}</div></div>`;
         });
@@ -2327,11 +2334,6 @@
             }
         });
 
-        // 새로고침 시 맨 위로 이동
-        window.addEventListener('beforeunload', () => {
-            window.scrollTo(0, 0);
-        });
-
         /* ── INTERSECTION OBSERVER ── */
         const io = new IntersectionObserver(entries => {
             entries.forEach(e => {
@@ -2360,4 +2362,57 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.skill-row, .tl-row').forEach(el => barIO.observe(el));
+
+        // Keep dialogs and interactive cards usable with a keyboard.
+        document.querySelectorAll('.showcase-card').forEach(card => {
+            card.addEventListener('keydown', event => {
+                if (event.key === ' ') {
+                    event.preventDefault();
+                    card.click();
+                }
+            });
+        });
+        document.querySelectorAll('.award-row').forEach(row => {
+            row.setAttribute('role', 'button');
+            row.tabIndex = 0;
+            row.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    row.click();
+                }
+            });
+        });
+        let dialogTrigger = null;
+        const dialogs = ['projectModal', 'awardModal'].map(id => document.getElementById(id));
+        const dialogObserver = new MutationObserver(records => {
+            records.forEach(({ target }) => {
+                if (target.classList.contains('open')) {
+                    dialogTrigger = document.activeElement;
+                    document.body.style.overflow = 'hidden';
+                    target.querySelector('button')?.focus();
+                } else if (!dialogs.some(dialog => dialog.classList.contains('open'))) {
+                    document.body.style.overflow = '';
+                    dialogTrigger?.focus();
+                    dialogTrigger = null;
+                }
+            });
+        });
+        dialogs.forEach(dialog => dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['class'] }));
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Tab') return;
+            const dialog = dialogs.find(item => item.classList.contains('open'));
+            if (!dialog) return;
+            const controls = [...dialog.querySelectorAll('button, a[href], video[controls]')]
+                .filter(el => el.getClientRects().length);
+            if (!controls.length) return;
+            if (event.shiftKey && document.activeElement === controls[0]) {
+                event.preventDefault();
+                controls.at(-1).focus();
+            } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+                event.preventDefault();
+                controls[0].focus();
+            }
+        });
     </script>
+</body>
+</html>
